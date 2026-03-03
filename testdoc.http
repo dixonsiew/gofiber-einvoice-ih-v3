@@ -1,0 +1,48 @@
+@apiBaseUrl = https://aifapi01.advintek.com.my
+@v = 2025.1
+
+# @name login
+POST {{apiBaseUrl}}/Integration/api/{{v}}/IHH/IHHLogin
+Content-Type: application/json
+
+{
+  "loginId": "doctorsapi",
+  "password": "Pr0d@1001doctors",
+  "domain": "IHH_Doctors"
+}
+
+###
+
+@token = {{login.response.body.data.token}}
+
+###
+
+GET {{apiBaseUrl}}/Integration/api/{{v}}/IHH/IHHInvoiceVersion
+?InvoiceTypeCode=01
+&SourceInvoiceNumber=BL25-0197372_DPH
+&Version=v0
+Authorization: Bearer {{token}}
+
+###
+
+GET {{apiBaseUrl}}/Integration/api/{{v}}/IHH/IHHInvoiceRejection
+?InvoiceTypeCode=01
+&SourceInvoiceNumber=BL25-0197372_DPH
+Authorization: Bearer {{token}}
+
+###
+
+GET {{apiBaseUrl}}/Integration/api/{{v}}/IHH/IHHInvoiceSummary
+?InvoiceTypeCode=01
+&SourceInvoiceNumber=BL25-0197372_DPH
+Authorization: Bearer {{token}}
+
+###
+
+GET {{apiBaseUrl}}/Integration/api/{{v}}/IHH/IHHInvoiceDetails
+?InvoiceTypeCode=02
+&InvoiceNumber=CN25-0001690
+&SourceInvoiceNumber=CN25-0001690
+Authorization: Bearer {{token}}
+
+###

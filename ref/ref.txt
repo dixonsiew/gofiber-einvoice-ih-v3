@@ -1,0 +1,3 @@
+https://pkg.go.dev/github.com/pkg/sftp
+
+https://dev.to/frasnym/secure-file-transfer-made-easy-connect-to-sftp-servers-with-golang-53a1

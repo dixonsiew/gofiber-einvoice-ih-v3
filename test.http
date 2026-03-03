@@ -1,0 +1,55 @@
+@apiBaseUrl = https://aifapi01.advintek.com.my
+@v = 2025.1
+
+# @name login
+POST {{apiBaseUrl}}/Integration/api/{{v}}/IHP/IHPLogin
+Content-Type: application/json
+
+{
+  "loginId": "ihpapi",
+  "password": "Pr0d@2001ihp",
+  "domain": "ihp"
+}
+
+###
+
+@token = {{login.response.body.data.token}}
+
+###
+
+GET {{apiBaseUrl}}/Integration/api/{{v}}/IHP/TaxpayerSearchTIN
+?idType=NRIC
+&idValue=
+Authorization: Bearer {{token}}
+
+###
+
+GET {{apiBaseUrl}}/Integration/api/{{v}}/IHP/IHPInvoiceVersion
+?InvoiceTypeCode=01
+&SourceInvoiceNumber=BL25-0203784
+&Version=v0
+Authorization: Bearer {{token}}
+
+###
+
+GET {{apiBaseUrl}}/Integration/api/{{v}}/IHP/IHPInvoiceRejection
+?InvoiceTypeCode=01
+&SourceInvoiceNumber=BL25-0203784
+Authorization: Bearer {{token}}
+
+###
+
+GET {{apiBaseUrl}}/Integration/api/{{v}}/IHP/IHPInvoiceSummary
+?InvoiceTypeCode=01
+&SourceInvoiceNumber=BL25-0203784
+Authorization: Bearer {{token}}
+
+###
+
+GET {{apiBaseUrl}}/Integration/api/{{v}}/IHP/IHPInvoiceDetails
+?InvoiceTypeCode=01
+&InvoiceNumber=BL25-0203784
+&SourceInvoiceNumber=BL25-0203784
+Authorization: Bearer {{token}}
+
+###

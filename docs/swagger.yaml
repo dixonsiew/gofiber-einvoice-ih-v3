@@ -1,0 +1,382 @@
+basePath: /einvoiceih
+info:
+  contact: {}
+  description: This is a e-invoice server.
+  title: Swagger E-Invoice API
+  version: "1.0"
+paths:
+  /common/cron/start:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+      tags:
+      - Common
+  /common/cron/stat:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+      tags:
+      - Common
+  /common/cron/stop:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+      tags:
+      - Common
+  /common/ssh/doc:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+      tags:
+      - Common
+  /common/ssh/ihp:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+      tags:
+      - Common
+  /common/taxpayersearchtin:
+    get:
+      parameters:
+      - default: NRIC
+        description: idType
+        in: query
+        name: idType
+        required: true
+        type: string
+      - description: idValue
+        in: query
+        name: idValue
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+      tags:
+      - Common
+  /common/test/mail:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+      tags:
+      - Common
+  /common/test/ntfy:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+      tags:
+      - Common
+  /common/upload:
+    get:
+      parameters:
+      - description: file
+        in: query
+        name: file
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+      tags:
+      - Common
+  /invoice/csv:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+      tags:
+      - Invoice
+  /invoice/csv/72hr:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+      tags:
+      - Invoice
+  /invoice/csv/details:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+      tags:
+      - Invoice
+  /invoice/csv/e400:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+      tags:
+      - Invoice
+  /invoice/csv/rejection:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+      tags:
+      - Invoice
+  /invoice/csv/summary:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+      tags:
+      - Invoice
+  /invoice/csv/x72:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+      tags:
+      - Invoice
+  /invoice/ihpinvoicedetails:
+    get:
+      description: |-
+        InvoiceTypeCode
+        01 – Invoice
+        02 – Credit Note
+        03 – Debit Note
+        04 – Refund note
+        11 – selfbilled invoice
+        12 – selfbilled credit note
+        13 – selfbilled debit note
+        14 – selfbilled refund note
+      parameters:
+      - default: "01"
+        description: InvoiceTypeCode
+        in: query
+        name: InvoiceTypeCode
+        required: true
+        type: string
+      - description: The original invoice number assigned by the source
+        in: query
+        name: SourceInvoiceNumber
+        required: true
+        type: string
+      - description: Unique identifier assigned to each invoice
+        in: query
+        name: InvoiceNumber
+        required: true
+        type: string
+      - description: The invoice date in the format dd/mm/yyyy
+        in: query
+        name: InvoiceDateLocal
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+      tags:
+      - Invoice
+  /invoice/ihpinvoicerejection:
+    get:
+      description: |-
+        InvoiceTypeCode
+        01 – Invoice
+        02 – Credit Note
+        03 – Debit Note
+        04 – Refund note
+        11 – selfbilled invoice
+        12 – selfbilled credit note
+        13 – selfbilled debit note
+        14 – selfbilled refund note
+      parameters:
+      - default: "01"
+        description: InvoiceTypeCode
+        in: query
+        name: InvoiceTypeCode
+        required: true
+        type: string
+      - description: The original invoice number assigned by the source
+        in: query
+        name: SourceInvoiceNumber
+        required: true
+        type: string
+      - description: Unique identifier assigned to each invoice
+        in: query
+        name: InvoiceNumber
+        type: string
+      - description: The invoice date in the format dd/mm/yyyy
+        in: query
+        name: InvoiceDateLocal
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+      tags:
+      - Invoice
+  /invoice/ihpinvoicesummary:
+    get:
+      description: |-
+        InvoiceTypeCode
+        01 – Invoice
+        02 – Credit Note
+        03 – Debit Note
+        04 – Refund note
+        11 – selfbilled invoice
+        12 – selfbilled credit note
+        13 – selfbilled debit note
+        14 – selfbilled refund note
+      parameters:
+      - default: "01"
+        description: InvoiceTypeCode
+        in: query
+        name: InvoiceTypeCode
+        required: true
+        type: string
+      - description: The original invoice number assigned by the source
+        in: query
+        name: SourceInvoiceNumber
+        required: true
+        type: string
+      - description: Unique identifier assigned to each invoice
+        in: query
+        name: InvoiceNumber
+        type: string
+      - description: The invoice date in the format dd/mm/yyyy
+        in: query
+        name: InvoiceDateLocal
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+      tags:
+      - Invoice
+  /invoice/ihpinvoiceversion:
+    get:
+      description: |-
+        InvoiceTypeCode
+        01 – Invoice
+        02 – Credit Note
+        03 – Debit Note
+        04 – Refund note
+        11 – selfbilled invoice
+        12 – selfbilled credit note
+        13 – selfbilled debit note
+        14 – selfbilled refund note
+      parameters:
+      - default: "01"
+        description: InvoiceTypeCode
+        in: query
+        name: InvoiceTypeCode
+        required: true
+        type: string
+      - description: The original invoice number assigned by the source
+        in: query
+        name: SourceInvoiceNumber
+        required: true
+        type: string
+      - description: Unique identifier assigned to each invoice
+        in: query
+        name: NewInvoiceNumber
+        type: string
+      - description: Version status
+        in: query
+        name: Version
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+      tags:
+      - Invoice
+  /invoice/pending/upload:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+      tags:
+      - Invoice
+  /invoice/submit/doc/qr/{invoiceNumber}:
+    get:
+      parameters:
+      - description: Unique identifier assigned to each invoice
+        in: path
+        name: invoiceNumber
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+      tags:
+      - Invoice
+  /invoice/upload:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+      tags:
+      - Invoice
+  /login/token:
+    get:
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+      tags:
+      - Login
+  /login/tokenDoc:
+    get:
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+      tags:
+      - Login
+swagger: "2.0"

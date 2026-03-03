@@ -1,0 +1,39 @@
+1. csv generate (every 10 sec)
+table EINVOICE_SUBMITTED_CSV -> PROCESSED_FLG = G
+
+2. csv ftp upload (every 2 sec)
+table EINVOICE_SUBMITTED_CSV -> PROCESSED_FLG = N
+
+3. call version api for N flag (every 3 sec)
+check status for csv older than 2hr with EINVOICE_SUBMITTED_CSV -> PROCESSED_FLG = N:
+if success:
+  table EINVOICE_SUBMITTED_CSV -> PROCESSED_FLG = S (can proceed to call summary api)
+
+if has validation error:
+  call rejection api
+  table EINVOICE_SUBMITTED_CSV -> PROCESSED_FLG = R with error
+
+if get status 400:
+  table EINVOICE_SUBMITTED_CSV -> PROCESSED_FLG = E, PROCESS_DATE_TIME = current time
+
+4. call summary api where EINVOICE_SUBMITTED_CSV -> PROCESSED_FLG = S (every 5 sec)
+insert into EINVOICE_SUBMITTED_DOC
+table EINVOICE_SUBMITTED_CSV -> PROCESSED_FLG = P
+
+5. call details api where EINVOICE_SUBMITTED_DOC -> PROCESSED_FLG = N (every 10 sec)
+insert into EINVOICE_SUBMITTED_DOC_DETAIL
+update table INTF_INT_EINVOICE_IH_MIDDLEWARE uuid column with matching lineid from line items
+table EINVOICE_SUBMITTED_DOC -> PROCESSED_FLG = Y
+table EINVOICE_SUBMITTED_CSV -> PROCESSED_FLG = Y
+
+6. call version api for E flag (every 5 sec)
+check status for csv older than 30 min with EINVOICE_SUBMITTED_CSV -> PROCESSED_FLG = E:
+f success:
+  table EINVOICE_SUBMITTED_CSV -> PROCESSED_FLG = S (can proceed to call summary api)
+
+if has validation error:
+  call rejection api
+  table EINVOICE_SUBMITTED_CSV -> PROCESSED_FLG = R with error
+
+if get status 400:
+  table EINVOICE_SUBMITTED_CSV -> PROCESSED_FLG = E, PROCESS_DATE_TIME = current time

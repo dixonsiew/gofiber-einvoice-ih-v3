@@ -1,0 +1,549 @@
+{
+    "swagger": "2.0",
+    "info": {
+        "description": "This is a e-invoice server.",
+        "title": "Swagger E-Invoice API",
+        "contact": {},
+        "version": "1.0"
+    },
+    "basePath": "/einvoiceih",
+    "paths": {
+        "/common/cron/start": {
+            "get": {
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Common"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        },
+        "/common/cron/stat": {
+            "get": {
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Common"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        },
+        "/common/cron/stop": {
+            "get": {
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Common"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        },
+        "/common/ssh/doc": {
+            "get": {
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Common"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        },
+        "/common/ssh/ihp": {
+            "get": {
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Common"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        },
+        "/common/taxpayersearchtin": {
+            "get": {
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Common"
+                ],
+                "parameters": [
+                    {
+                        "type": "string",
+                        "default": "NRIC",
+                        "description": "idType",
+                        "name": "idType",
+                        "in": "query",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "idValue",
+                        "name": "idValue",
+                        "in": "query",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        },
+        "/common/test/mail": {
+            "get": {
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Common"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        },
+        "/common/test/ntfy": {
+            "get": {
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Common"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        },
+        "/common/upload": {
+            "get": {
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Common"
+                ],
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "file",
+                        "name": "file",
+                        "in": "query",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        },
+        "/invoice/csv": {
+            "get": {
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Invoice"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        },
+        "/invoice/csv/72hr": {
+            "get": {
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Invoice"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        },
+        "/invoice/csv/details": {
+            "get": {
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Invoice"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        },
+        "/invoice/csv/e400": {
+            "get": {
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Invoice"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        },
+        "/invoice/csv/rejection": {
+            "get": {
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Invoice"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        },
+        "/invoice/csv/summary": {
+            "get": {
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Invoice"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        },
+        "/invoice/csv/x72": {
+            "get": {
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Invoice"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        },
+        "/invoice/ihpinvoicedetails": {
+            "get": {
+                "description": "InvoiceTypeCode\n01 – Invoice\n02 – Credit Note\n03 – Debit Note\n04 – Refund note\n11 – selfbilled invoice\n12 – selfbilled credit note\n13 – selfbilled debit note\n14 – selfbilled refund note",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Invoice"
+                ],
+                "parameters": [
+                    {
+                        "type": "string",
+                        "default": "01",
+                        "description": "InvoiceTypeCode",
+                        "name": "InvoiceTypeCode",
+                        "in": "query",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "The original invoice number assigned by the source",
+                        "name": "SourceInvoiceNumber",
+                        "in": "query",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Unique identifier assigned to each invoice",
+                        "name": "InvoiceNumber",
+                        "in": "query",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "The invoice date in the format dd/mm/yyyy",
+                        "name": "InvoiceDateLocal",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        },
+        "/invoice/ihpinvoicerejection": {
+            "get": {
+                "description": "InvoiceTypeCode\n01 – Invoice\n02 – Credit Note\n03 – Debit Note\n04 – Refund note\n11 – selfbilled invoice\n12 – selfbilled credit note\n13 – selfbilled debit note\n14 – selfbilled refund note",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Invoice"
+                ],
+                "parameters": [
+                    {
+                        "type": "string",
+                        "default": "01",
+                        "description": "InvoiceTypeCode",
+                        "name": "InvoiceTypeCode",
+                        "in": "query",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "The original invoice number assigned by the source",
+                        "name": "SourceInvoiceNumber",
+                        "in": "query",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Unique identifier assigned to each invoice",
+                        "name": "InvoiceNumber",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "The invoice date in the format dd/mm/yyyy",
+                        "name": "InvoiceDateLocal",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        },
+        "/invoice/ihpinvoicesummary": {
+            "get": {
+                "description": "InvoiceTypeCode\n01 – Invoice\n02 – Credit Note\n03 – Debit Note\n04 – Refund note\n11 – selfbilled invoice\n12 – selfbilled credit note\n13 – selfbilled debit note\n14 – selfbilled refund note",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Invoice"
+                ],
+                "parameters": [
+                    {
+                        "type": "string",
+                        "default": "01",
+                        "description": "InvoiceTypeCode",
+                        "name": "InvoiceTypeCode",
+                        "in": "query",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "The original invoice number assigned by the source",
+                        "name": "SourceInvoiceNumber",
+                        "in": "query",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Unique identifier assigned to each invoice",
+                        "name": "InvoiceNumber",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "The invoice date in the format dd/mm/yyyy",
+                        "name": "InvoiceDateLocal",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        },
+        "/invoice/ihpinvoiceversion": {
+            "get": {
+                "description": "InvoiceTypeCode\n01 – Invoice\n02 – Credit Note\n03 – Debit Note\n04 – Refund note\n11 – selfbilled invoice\n12 – selfbilled credit note\n13 – selfbilled debit note\n14 – selfbilled refund note",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Invoice"
+                ],
+                "parameters": [
+                    {
+                        "type": "string",
+                        "default": "01",
+                        "description": "InvoiceTypeCode",
+                        "name": "InvoiceTypeCode",
+                        "in": "query",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "The original invoice number assigned by the source",
+                        "name": "SourceInvoiceNumber",
+                        "in": "query",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Unique identifier assigned to each invoice",
+                        "name": "NewInvoiceNumber",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Version status",
+                        "name": "Version",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        },
+        "/invoice/pending/upload": {
+            "get": {
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Invoice"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        },
+        "/invoice/submit/doc/qr/{invoiceNumber}": {
+            "get": {
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Invoice"
+                ],
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Unique identifier assigned to each invoice",
+                        "name": "invoiceNumber",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        },
+        "/invoice/upload": {
+            "get": {
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Invoice"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        },
+        "/login/token": {
+            "get": {
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Login"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        },
+        "/login/tokenDoc": {
+            "get": {
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Login"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        }
+    }
+}
